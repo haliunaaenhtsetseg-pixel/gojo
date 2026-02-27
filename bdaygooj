@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Gojo!</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: #a0c4ff; /* soft blue background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+    text-align: center;
+  }
+  h1 {
+    font-size: 3em;
+    color: #03045e;
+    margin-bottom: 0.5em;
+  }
+  p {
+    font-size: 1.5em;
+    color: #03045e;
+    margin: 0.3em 0;
+  }
+  #confetti-canvas {
+    position: absolute;
+    top:0; left:0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<h1>Happy birthday, Gojo oppa ❤️</h1>
+<p>ILYSM ❤️</p>
+<p>Thank you for coming into my life ❤️</p>
+
+<!-- Audio: YouTube Embed (autoplay + loop) -->
+<iframe width="0" height="0" src="https://www.youtube.com/embed/8xgsIpN7F5I?autoplay=1&loop=1&playlist=8xgsIpN7F5I" 
+  allow="autoplay; encrypted-media" style="display:none"></iframe>
+
+<script>
+// Confetti animation
+const canvas = document.getElementById("confetti-canvas");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+class Confetti {
+    constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height - canvas.height;
+        this.r = Math.random() * 6 + 4;
+        this.d = Math.random() * 50 + 10;
+        this.color = `hsl(${Math.random()*360},70%,60%)`;
+        this.tilt = Math.random()*10 - 10;
+    }
+    draw() {
+        ctx.beginPath();
+        ctx.moveTo(this.x + this.tilt, this.y);
+        ctx.lineTo(this.x + this.tilt + this.r/2, this.y + this.r);
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = this.color;
+        ctx.stroke();
+    }
+}
+
+const confettis = [];
+for (let i=0; i<150; i++) confettis.push(new Confetti());
+
+function updateConfetti() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    confettis.forEach(c => {
+        c.y += 2;
+        c.tilt += 0.5;
+        if(c.y > canvas.height) c.y = -10;
+        c.draw();
+    });
+    requestAnimationFrame(updateConfetti);
+}
+updateConfetti();
+</script>
+
+</body>
+</html>
